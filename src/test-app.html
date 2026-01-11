@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Leaflee Clean - App Diagnostics</h1>
+
+    <div class="test-section">
+        <h2>Environment Variables</h2>
+        <div id="env-check"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Asset Loading</h2>
+        <div id="asset-check"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>JavaScript Modules</h2>
+        <div id="module-check"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Instructions</h2>
+        <div class="info status">
+            <strong>If you see a white screen in StackBlitz:</strong>
+            <ol style="margin: 10px 0; padding-left: 20px;">
+                <li>Open browser DevTools (F12 or right-click → Inspect)</li>
+                <li>Go to the Console tab</li>
+                <li>Look for any red error messages</li>
+                <li>Check the Network tab for failed requests (shown in red)</li>
+                <li>Verify the .env file exists and contains valid Supabase credentials</li>
+                <li>Try hard refreshing the page (Ctrl+Shift+R or Cmd+Shift+R)</li>
+            </ol>
+        </div>
+    </div>
+
+    <script type="module">
+        // Check environment variables
+        const envCheck = document.getElementById('env-check');
+        try {
+            const hasVite = typeof import.meta.env !== 'undefined';
+            if (hasVite) {
+                const url = import.meta.env.VITE_SUPABASE_URL;
+                const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+                if (url && key) {
+                    envCheck.innerHTML = `
+                        <div class="success status">
+                            ✅ Environment variables loaded successfully<br>
+                            <code>VITE_SUPABASE_URL</code>: ${url.substring(0, 30)}...<br>
+                            <code>VITE_SUPABASE_ANON_KEY</code>: ${key.substring(0, 30)}...
+                        </div>
+                    `;
+                } else {
+                    envCheck.innerHTML = `
+                        <div class="error status">
+                            ❌ Environment variables missing<br>
+                            URL present: ${!!url}<br>
+                            Key present: ${!!key}
+                        </div>
+                    `;
+                }
+            } else {
+                envCheck.innerHTML = `
+                    <div class="error status">
+                        ❌ Vite environment not available
+                    </div>
+                `;
+            }
+        } catch (error) {
+            envCheck.innerHTML = `
+                <div class="error status">
+                    ❌ Error checking environment: ${error.message}
+                </div>
+            `;
+        }
+
+        // Check assets
+        const assetCheck = document.getElementById('asset-check');
+        const img = new Image();
+        img.onload = () => {
+            assetCheck.innerHTML = `
+                <div class="success status">
+                    ✅ Assets loading correctly<br>
+                    <img src="/blob.png" alt="Logo" style="max-width: 100px; margin-top: 10px;">
+                </div>
+            `;
+        };
+        img.onerror = () => {
+            assetCheck.innerHTML = `
+                <div class="error status">
+                    ❌ Failed to load /blob.png
+                </div>
+            `;
+        };
+        img.src = '/blob.png';
+
+        // Check module loading
+        const moduleCheck = document.getElementById('module-check');
+        try {
+            import('@supabase/supabase-js').then(() => {
+                moduleCheck.innerHTML = `
+                    <div class="success status">
+                        ✅ Supabase module loaded successfully
+                    </div>
+                `;
+            }).catch(error => {
+                moduleCheck.innerHTML = `
+                    <div class="error status">
+                        ❌ Failed to load Supabase module: ${error.message}
+                    </div>
+                `;
+            });
+        } catch (error) {
+            moduleCheck.innerHTML = `
+                <div class="error status">
+                    ❌ Module import error: ${error.message}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

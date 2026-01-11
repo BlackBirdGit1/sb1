@@ -1,0 +1,78 @@
+# Leaflee Clean - Professional Cleaning Services
+# Robots.txt - Optimized for SEO and Crawl Budget
+
+# Default rules for all crawlers
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /_headers
+Disallow: /supabase/
+Disallow: /*?*utm_source=
+Disallow: /*?*utm_medium=
+Disallow: /*?*utm_campaign=
+
+# Crawl delay for aggressive bots
+Crawl-delay: 0
+
+# Google Search bots - Full access, no delay
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.svg$
+Allow: /*.webp$
+
+User-agent: Googlebot-Mobile
+Allow: /
+Crawl-delay: 0
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: BingPreview
+Allow: /
+
+# Aggressive SEO tools - Rate limited
+User-agent: AhrefsBot
+Crawl-delay: 10
+Disallow: /
+
+User-agent: SemrushBot
+Crawl-delay: 10
+Disallow: /
+
+User-agent: DotBot
+Crawl-delay: 10
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: rogerbot
+Crawl-delay: 10
+
+# Social media bots - Full access for sharing
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+# Sitemap locations
+Sitemap: https://leafleeclean.com/sitemap.xml
+Sitemap: https://leafleeclean.com/sitemap-blog.xml
+Sitemap: https://leafleeclean.com/sitemap-images.xml

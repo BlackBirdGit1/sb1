@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Homepage - Highest Priority -->
+  <url>
+    <loc>https://leafleeclean.com/</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://leafleeclean.com/blob-removebg-preview.png</image:loc>
+      <image:title>Leaflee Clean - Professional Eco-Friendly Cleaning Services Logo</image:title>
+      <image:caption>Leaflee Clean professional cleaning service brand identity</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Get Estimate Page - High Conversion Priority -->
+  <url>
+    <loc>https://leafleeclean.com/estimate</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Case Studies / Our Work -->
+  <url>
+    <loc>https://leafleeclean.com/case-studies</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Main Page -->
+  <url>
+    <loc>https://leafleeclean.com/blog</loc>
+    <lastmod>2025-10-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

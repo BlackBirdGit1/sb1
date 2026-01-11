@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Logo and Brand Images -->
+  <url>
+    <loc>https://leafleeclean.com/</loc>
+    <image:image>
+      <image:loc>https://leafleeclean.com/blob-removebg-preview.png</image:loc>
+      <image:title>Leaflee Clean Logo</image:title>
+      <image:caption>Professional eco-friendly cleaning services company logo</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://leafleeclean.com/blob-removebg-preview.svg</image:loc>
+      <image:title>Leaflee Clean Vector Logo</image:title>
+      <image:caption>Leaflee Clean scalable vector logo for professional cleaning services</image:caption>
+    </image:image>
+  </url>
+
+</urlset>
